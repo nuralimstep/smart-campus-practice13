@@ -1,0 +1,54 @@
+{
+  "command": "node --input-type=module [scenario script]",
+  "results": [
+    {
+      "scenario": "zero duration",
+      "expected": "INVALID_DURATION",
+      "availability": false,
+      "status": "validation_error",
+      "reasonCode": "INVALID_DURATION",
+      "message": "Duration must be a whole number from 1 to 120 minutes."
+    },
+    {
+      "scenario": "120 minutes",
+      "expected": "AVAILABLE",
+      "availability": true,
+      "status": "available",
+      "reasonCode": "AVAILABLE",
+      "message": "Room A-101 is available for this interval."
+    },
+    {
+      "scenario": "121 minutes",
+      "expected": "INVALID_DURATION",
+      "availability": false,
+      "status": "validation_error",
+      "reasonCode": "INVALID_DURATION",
+      "message": "Duration cannot exceed 120 minutes. Enter 1 to 120 whole minutes."
+    },
+    {
+      "scenario": "overlap",
+      "expected": "OVERLAP",
+      "availability": false,
+      "status": "unavailable",
+      "reasonCode": "OVERLAP",
+      "message": "Overlaps with Algebra Tutorial."
+    },
+    {
+      "scenario": "blocked room",
+      "expected": "ROOM_BLOCKED",
+      "availability": false,
+      "status": "unavailable",
+      "reasonCode": "ROOM_BLOCKED",
+      "message": "Room A-101 is blocked."
+    },
+    {
+      "scenario": "adjacent interval",
+      "expected": "AVAILABLE",
+      "availability": true,
+      "status": "available",
+      "reasonCode": "AVAILABLE",
+      "message": "Room A-101 is available for this interval."
+    }
+  ],
+  "bookingsUnchanged": true
+}

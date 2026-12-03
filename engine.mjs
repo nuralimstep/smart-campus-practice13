@@ -19,7 +19,10 @@ export function checkAvailability(input, now = Date.now()) {
 
   if (!Number.isFinite(start)) return result('validation_error', 'INVALID_START', 'Enter a valid start date and time.');
   if (!Number.isInteger(duration) || duration < 1 || duration > 120) {
-    return result('validation_error', 'INVALID_DURATION', 'Duration must be a whole number from 1 to 120 minutes.');
+    const message = duration > 120
+      ? 'Duration cannot exceed 120 minutes. Enter 1 to 120 whole minutes.'
+      : 'Duration must be a whole number from 1 to 120 minutes.';
+    return result('validation_error', 'INVALID_DURATION', message);
   }
   if (typeof blocked !== 'boolean') return result('validation_error', 'INVALID_ROOM_STATUS', 'Select a valid room status.');
   if (start <= now) return result('validation_error', 'PAST_START', 'Start time must be in the future.');
