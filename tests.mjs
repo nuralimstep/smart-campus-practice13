@@ -31,3 +31,11 @@ test('security: script-like input is rejected', () => {
 test('boundary: exactly 120 minutes is allowed when free', () => {
   assert.equal(checkAvailability(input('11:00',120), now).reasonCode,'AVAILABLE');
 });
+
+test('regression: 121 minutes explains the 120-minute maximum', () => {
+  const actual = checkAvailability(input('12:00', 121), now);
+  assert.equal(actual.status, 'validation_error');
+  assert.equal(actual.reasonCode, 'INVALID_DURATION');
+  assert.equal(actual.availability, false);
+  assert.equal(actual.message, 'Duration cannot exceed 120 minutes. Enter 1 to 120 whole minutes.');
+});
