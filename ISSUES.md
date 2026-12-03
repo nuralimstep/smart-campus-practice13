@@ -1,0 +1,10 @@
+# Practice 13 issue list
+
+These are local issue records. No hosted issue tracker was available at creation time.
+
+| ID | Title | Owner | Labels | Status | Related |
+| --- | --- | --- | --- | --- | --- |
+| #1 | Improve feedback when duration exceeds 120 minutes | Abish Nuralim | bug, validation | In review | #2 |
+| #2 | Add a regression assertion for 121 minutes | Abish Nuralim | test, regression | In review | #1 |
+
+See `issues/1-duration-feedback.md` and `issues/2-121-minute-regression.md` for acceptance criteria.
