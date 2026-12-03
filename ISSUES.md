@@ -1,6 +1,6 @@
 # Practice 13 issue list
 
-These are local issue records. No hosted issue tracker was available at creation time.
+These records were drafted locally and then created in the public repository as [Issue #1](https://github.com/nuralimstep/smart-campus-practice13/issues/1) and [Issue #2](https://github.com/nuralimstep/smart-campus-practice13/issues/2).
 
 | ID | Title | Owner | Labels | Status | Related |
 | --- | --- | --- | --- | --- | --- |
